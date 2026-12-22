@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANGAT - Design & Tech Institute | Loading</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f0a23;
+      --bg-deep: #1b1140;
+      --orange: #ff7a00;
+      --orange-glow: rgba(255, 122, 0, 0.55);
+      --text-white: #ffffff;
+      --text-muted: #b8b2d0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 70% 50%, var(--bg-deep) 0%, var(--bg-dark) 70%);
+      color: var(--text-white);
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* كلمة EDUCATED الضخمة في الخلفية */
+    .bg-word {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 21vw;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.0) 90%);
+      -webkit-background-clip: text;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      white-space: nowrap;
+      animation: bgPulse 6s ease-in-out infinite alternate;
+      transition: transform 0.2s ease-out;
+    }
+
+    @keyframes bgPulse {
+      0% { opacity: 0.7; filter: blur(0px); }
+      100% { opacity: 1; filter: blur(1px); }
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+      padding: 0 6%;
+      position: relative;
+      z-index: 2;
+      gap: 2rem;
+    }
+
+    /* الجانب الأيسر: المعلومات وشريط التحميل */
+    .content-side {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      animation: slideInLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .brand .logo {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--text-white);
+    }
+
+    .brand .logo span {
+      color: var(--orange);
+    }
+
+    .brand .subtitle {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 3.8vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.12;
+      text-transform: uppercase;
+    }
+
+    .hero-title .highlight {
+      color: var(--orange);
+      text-shadow: 0 0 25px rgba(255, 122, 0, 0.45);
+    }
+
+    .description {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 480px;
+    }
+
+    /* البطاقات الصغيرة */
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: #e0dcf0;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .badge:hover {
+      transform: translateY(-2px);
+      border-color: var(--orange);
+    }
+
+    /* صندوق التحميل */
+    .loading-card {
+      background: rgba(20, 14, 45, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      max-width: 430px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      margin-top: 0.5rem;
+    }
+
+    .loading-header {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 0.8rem;
+      color: var(--text-white);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff5500, #ffa600);
+      border-radius: 999px;
+      box-shadow: 0 0 14px var(--orange-glow);
+      transition: width 0.25s ease;
+    }
+
+    .loading-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.7rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .loading-footer .percent {
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    /* الجانب الأيمن: الصورة التفاعلية */
+    .visual-side {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .interactive-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: floatGentle 4s ease-in-out infinite;
+    }
+
+    /* عند الضغط يرتفع الرجل للأعلى */
+    .interactive-stage.elevated {
+      animation: none;
+      transform: translateY(-75px) scale(1.06);
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-14px); }
+    }
+
+    .graduate-img {
+      width: 100%;
+      max-width: 580px;
+      border-radius: 20px;
+      filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.6));
+      transition: filter 0.4s ease;
+      mask-image: radial-gradient(ellipse at center, black 58%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 58%, transparent 100%);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .interactive-stage.elevated .graduate-img {
+      filter: drop-shadow(0 55px 75px rgba(255, 122, 0, 0.45));
+    }
+
+    /* هالة ضوئية خلف الصورة تزداد عند الضغط */
+    .glow-orb {
+      position: absolute;
+      bottom: 20%;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, var(--orange-glow) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(45px);
+      z-index: -1;
+      opacity: 0.35;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .interactive-stage.elevated .glow-orb {
+      opacity: 0.85;
+      transform: scale(1.3);
+    }
+
+    /* رسالة تلميح صغيرة للضغط */
+    .click-hint {
+      position: absolute;
+      bottom: 35px;
+      background: rgba(255, 122, 0, 0.15);
+      border: 1px solid rgba(255, 122, 0, 0.4);
+      color: #ffd0a1;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      pointer-events: none;
+      animation: bounceHint 2s infinite;
+    }
+
+    @keyframes bounceHint {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* استجابة للشاشات الصغيرة */
+    @media (max-width: 900px) {
+      body { overflow-y: auto; }
+      .container {
+        grid-template-columns: 1fr;
+        height: auto;
+        padding: 3rem 6%;
+        text-align: center;
+      }
+      .content-side { align-items: center; }
+      .badges { justify-content: center; }
+      .loading-card { width: 100%; }
+      .bg-word { font-size: 28vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الكلمة الضخمة في الخلفية -->
+  <div class="bg-word" id="bgWord">EDUCATED</div>
+
+  <main class="container">
+    <!-- الجانب الأيسر -->
+    <section class="content-side">
+      <div class="brand">
+        <div class="logo">ANG<span>AT</span></div>
+        <div class="subtitle">DESIGN &amp; TECH INSTITUTE</div>
+      </div>
+
+      <h1 class="hero-title">
+        LEARN THE SKILLS.<br />
+        <span class="highlight">CREATE THE DIFFERENCE.</span><br />
+        LEAD THE INDUSTRY.
+      </h1>
+
+      <p class="description">
+        Empowering next-generation creators and professionals with expert-led
+        courses, hands-on projects, and global certifications.
+      </p>
+
+      <div class="badges">
+        <div class="badge">50+ Specialized Courses</div>
+        <div class="badge">Industry Expert Instructors</div>
+        <div class="badge">Certified Learning Paths</div>
+      </div>
+
+      <div class="loading-card">
+        <div class="loading-header" id="statusTitle">PREPARING YOUR CAMPUS...</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+        <div class="loading-footer">
+          <span id="statusText">Loading courses &amp; student portal...</span>
+          <span class="percent" id="progressPercent">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- الجانب الأيمن: الصورة التفاعلية -->
+    <section class="visual-side" id="visualSide" title="اضغط لرفع الخريج!">
+      <div class="interactive-stage" id="interactiveStage">
+        <div class="glow-orb"></div>
+        <!-- ضع مسار صورتك هنا -->
+        <img src="graduate-key.png" alt="3D Graduate on Keyboard Key" class="graduate-img" />
+      </div>
+      <div class="click-hint">اضغط على الصورة للرفع ↑</div>
+    </section>
+  </main>
+
+  <script>
+    // 1. تحريك الخريج للأعلى عند الضغط على الصورة
+    const visualSide = document.getElementById('visualSide');
+    const stage = document.getElementById('interactiveStage');
+    let isElevated = false;
+
+    visualSide.addEventListener('click', () => {
+      isElevated = !isElevated;
+      stage.classList.toggle('elevated', isElevated);
+    });
+
+    // 2. تأثير Parallax ناعم لكلمة EDUCATED مع حركة الماوس
+    const bgWord = document.getElementById('bgWord');
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 30;
+      const y = (e.clientY / window.innerHeight - 0.5) * 18;
+      bgWord.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+    });
+
+    // 3. حركة شريط التحميل التلقائية
+    const progressBar = document.getElementById('progressBar');
+    const progressPercent = document.getElementById('progressPercent');
+    const statusText = document.getElementById('statusText');
+    const statusTitle = document.getElementById('statusTitle');
+
+    let progress = 0;
+    const steps = [
+      { at: 25, text: 'Loading courses & student portal...' },
+      { at: 55, text: 'Syncing expert video lessons...' },
+      { at: 85, text: 'Almost ready to launch...' },
+      { at: 100, text: 'Welcome aboard!' }
+    ];
+
+    const loader = setInterval(() => {
+      progress += Math.floor(Math.random() * 4) + 1;
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(loader);
+        statusTitle.textContent = 'READY TO LEARN!';
+        // عند اكتمال التحميل يرتفع الخريج تلقائياً كحركة احتفالية
+        stage.classList.add('elevated');
+      }
+
+      progressBar.style.width = `${progress}%`;
+      progressPercent.textContent = `${progress}%`;
+
+      for (const step of steps) {
+        if (progress <= step.at) {
+          statusText.textContent = step.text;
+          break;
+        }
+      }
+    }, 120);
+  </script>
+</body>
+</html>
